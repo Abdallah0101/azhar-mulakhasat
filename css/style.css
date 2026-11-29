@@ -269,6 +269,88 @@ button:focus-visible, a:focus-visible {
 }
 .item:hover .item-cta { background: var(--green); color: var(--paper); border-color: var(--green); }
 
+/* ---------- المشجرات (galeria) ---------- */
+.mm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+  padding: 36px 0 64px;
+}
+.mm-card {
+  background: linear-gradient(170deg, #FFFEFC, #FBF7EC);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin: 0;
+  transition: transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s ease, border-color .25s ease;
+  animation: fadeUp .55s ease backwards;
+}
+.mm-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: #D8CBA8; }
+.mm-img-wrap {
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+  background: #EFE8D6;
+}
+.mm-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .4s ease;
+}
+.mm-card:hover .mm-img-wrap img { transform: scale(1.03); }
+.mm-zoom {
+  position: absolute; top: 10px; inset-inline-start: 10px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(10,56,40,.75);
+  color: var(--gold-soft);
+  display: grid; place-items: center;
+  opacity: 0; transition: opacity .25s ease;
+}
+.mm-zoom svg { width: 17px; height: 17px; }
+.mm-card:hover .mm-zoom { opacity: 1; }
+.mm-card figcaption { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 5px; }
+.mm-madhhab {
+  align-self: flex-start;
+  font-family: var(--kufi); font-weight: 600; font-size: .95rem;
+  color: var(--green-deep);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  padding: 2px 16px; border-radius: 999px;
+}
+.mm-title { font-family: var(--naskh); font-size: 1.12rem; font-weight: 700; color: var(--green-deep); line-height: 1.7; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(8, 24, 18, .92);
+  display: flex; align-items: center; justify-content: center;
+  cursor: zoom-out;
+  animation: fadeIn .25s ease;
+  padding: 20px;
+}
+.lightbox img {
+  max-width: 96vw; max-height: 90vh;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.lb-close {
+  position: absolute; top: 18px; inset-inline-end: 20px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(251,248,241,.12);
+  border: 1px solid var(--gold);
+  color: var(--paper); font-size: 1.1rem; cursor: pointer;
+  transition: background .2s ease;
+}
+.lb-close:hover { background: rgba(251,248,241,.25); }
+.lb-hint {
+  position: absolute; bottom: 18px; right: 50%; transform: translateX(50%);
+  color: rgba(251,248,241,.65); font-size: .8rem;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; bottom: 28px; right: 50%; transform: translate(50%, 100px);

@@ -15,8 +15,14 @@ const DISCIPLINES = [
       book:   { url: "content/fiqh/book.pdf" },
       summary:{ url: "content/fiqh/summary.pdf" },
       ai:     { url: "https://notebooklm.link.google/cN5ynLaE7Xfn" },
-      mindmap:{ url: null }, // المشجرات — quando enviar
+      mindmap:{ url: null }, // url direto — ou use `mindmaps` (galeria) abaixo
     },
+    mindmaps: [
+      { madhhab: "الحنفية", title: "صور بيع الاستيجار عند الحنفية وحكم كل صورة", img: "content/fiqh/mindmaps/hanafi.jpg" },
+      { madhhab: "المالكية", title: "صور بيع الاستيجار عند المالكية وحكم كل صورة", img: "content/fiqh/mindmaps/maliki.jpg" },
+      { madhhab: "الشافعية", title: "صور بيع الاستيجار عند الشافعية وحكم كل صورة", img: "content/fiqh/mindmaps/shafii.jpg" },
+      { madhhab: "الحنابلة", title: "صور بيع الاستيجار عند الحنابلة وحكم كل صورة", img: "content/fiqh/mindmaps/hanbali.jpg" },
+    ],
   },
   {
     id: "lugha",
@@ -213,6 +219,11 @@ function renderDiscipline(id) {
     el.addEventListener("click", () => {
       const key = el.dataset.key;
       const def = ITEM_DEFS.find((x) => x.key === key);
+      // المشجرات: se a matéria tem galeria, abre a página de mapas
+      if (key === "mindmap" && d.mindmaps && d.mindmaps.length) {
+        location.hash = `/disc/${d.id}/mindmaps`;
+        return;
+      }
       const url = (d.items[key] || {}).url;
       if (url) {
         window.open(url, "_blank", "noopener");
@@ -221,6 +232,45 @@ function renderDiscipline(id) {
       }
     });
   });
+}
+
+/* ---------- vista de المشجرات ---------- */
+function renderMindmaps(d) {
+  app.innerHTML = `
+    <section class="disc-band">
+      <a class="back" href="#/disc/${d.id}">→ ${d.title}</a>
+      <h1>مشجرات ${d.title}</h1>
+      <p>خرائط ذهنية مرتبة تربط أبواب المادة ببعضها — اضغط على الصورة لتكبيرها.</p>
+    </section>
+    <section class="mm-grid">
+      ${d.mindmaps.map((mm, i) => `
+        <figure class="mm-card" style="animation-delay:${i * 90}ms">
+          <div class="mm-img-wrap">
+            <img src="${mm.img}" alt="${mm.title}" loading="lazy">
+            <span class="mm-zoom" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+            </span>
+          </div>
+          <figcaption>
+            <span class="mm-madhhab">${mm.madhhab}</span>
+            <span class="mm-title">${mm.title}</span>
+          </figcaption>
+        </figure>
+      `).join("")}
+    </section>`;
+
+  app.querySelectorAll(".mm-img-wrap").forEach((w) => {
+    w.addEventListener("click", () => openLightbox(w.querySelector("img").src));
+  });
+}
+
+function openLightbox(src) {
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.innerHTML = `<img src="${src}" alt=""><button class="lb-close" aria-label="إغلاق">✕</button><span class="lb-hint">اضغط في أي مكان للإغلاق</span>`;
+  lb.addEventListener("click", () => { lb.remove(); document.body.style.overflow = ""; });
+  document.body.appendChild(lb);
+  document.body.style.overflow = "hidden";
 }
 
 /* ---------- roteamento ---------- */
@@ -243,6 +293,11 @@ function bindCards() {
 
 function route() {
   const h = location.hash || "#/";
+  const mm = h.match(/^#\/disc\/([\w-]+)\/mindmaps$/);
+  if (mm) {
+    const d = DISCIPLINES.find((x) => x.id === mm[1]);
+    if (d && d.mindmaps) { renderMindmaps(d); window.scrollTo({ top: 0 }); return; }
+  }
   const m = h.match(/^#\/disc\/([\w-]+)/);
   if (m) renderDiscipline(m[1]);
   else renderHome();
