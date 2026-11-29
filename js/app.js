@@ -6,21 +6,8 @@
 
 const DISCIPLINES = [
   {
-    id: "lugha",
-    num: "١",
-    title: "مهارات اللغة",
-    desc: "مهارات اللغة العربية: القراءة والكتابة والتعبير والنحو التطبيقي.",
-    status: "ready",
-    items: {
-      book:   { url: null },  // الكتاب الأساسي (PDF) — preencher quando enviar
-      summary:{ url: null },  // ملخص المنهج — idem
-      ai:     { url: null },  // رابط NotebookLM المشارك
-      mindmap:{ url: null },  // المشجرات
-    },
-  },
-  {
     id: "fiqh",
-    num: "٢",
+    num: "١",
     title: "الفقه",
     desc: "فقه المعاملات — كتاب البيع: أركانه، والصحيح والفاسد والباطل، والبيوع الممنوعة (٢٠ درسًا).",
     status: "ready",
@@ -29,6 +16,19 @@ const DISCIPLINES = [
       summary:{ url: "content/fiqh/summary.pdf" },
       ai:     { url: "https://notebooklm.link.google/cN5ynLaE7Xfn" },
       mindmap:{ url: null }, // المشجرات — quando enviar
+    },
+  },
+  {
+    id: "lugha",
+    num: "٢",
+    title: "مهارات اللغة",
+    desc: "مهارات اللغة العربية: القراءة والكتابة والتعبير والنحو التطبيقي.",
+    status: "ready",
+    items: {
+      book:   { url: null },  // الكتاب الأساسي (PDF) — preencher quando enviar
+      summary:{ url: null },  // ملخص المنهج — idem
+      ai:     { url: null },  // رابط NotebookLM المشارك
+      mindmap:{ url: null },  // المشجرات
     },
   },
   // ← as 7 disciplinas abaixo: páginas prontas, conteúdo "قريباً" até enviar os PDFs
