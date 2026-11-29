@@ -179,6 +179,7 @@ function renderHome() {
       <p><strong>تنبيه هام:</strong> يمنع مشاركة أي رابط أو كتاب أو مختصر مع أي شخص غير متواجد في مجموعة الملخصات، ومن يفعل ذلك فلن أسامحه أمام الله سبحانه وتعالى.</p>
     </section>
     <section class="hero-band">
+      <div class="hero-kicker">جامعة الأزهر</div>
       <h1>مُلَخَّصات المستوى الثالث</h1>
       <p class="hero-sub">كل مادة تجد فيها أربعة: الكتاب الأساسي منسّقًا، ملخص المنهج، مشجراتٍ للحفظ، وسؤالٌ للذكاء الاصطناعي يجيبك من داخل المقرر.</p>
       <div class="ornament" aria-hidden="true">
@@ -306,3 +307,15 @@ function route() {
 
 window.addEventListener("hashchange", route);
 route();
+
+/* ---------- الوضع الليلي ---------- */
+(function () {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("mulakhasat-theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+})();
