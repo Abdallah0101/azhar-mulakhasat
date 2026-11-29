@@ -56,6 +56,28 @@ body {
   padding: 4px 15px; border-radius: 999px;
 }
 
+/* ---------- Aviso (warning band) ---------- */
+.warning-band {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  margin-top: 22px;
+  background: #6E1B1B;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23E4C878' stroke-opacity='.12'%3E%3Cpath d='M36 6l7 23 23 7-23 7-7 23-7-23-23-7 23-7z'/%3E%3C/g%3E%3C/svg%3E");
+  border: 1.5px solid #C29A2E;
+  border-radius: var(--radius);
+  color: #FBEFD8;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(110,27,27,.25);
+}
+.warning-band p { font-size: 1.08rem; font-weight: 500; max-width: 760px; }
+.warning-band strong { color: #F6D889; font-weight: 700; }
+.warn-icon { width: 34px; height: 34px; flex-shrink: 0; stroke: #F6D889; }
+
 /* ---------- Hero ---------- */
 .hero-band, .disc-band {
   width: 100vw;
@@ -239,6 +261,8 @@ body {
   padding: 26px 0; text-align: center;
   color: rgba(250,246,238,.8); font-size: .87rem;
 }
+
+.site-footer .footer-sep { color: var(--gold); padding-inline: 6px; }
 
 /* ---------- Animações ---------- */
 @keyframes fadeUp {
