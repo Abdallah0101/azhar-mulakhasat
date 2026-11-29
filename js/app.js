@@ -31,7 +31,63 @@ const DISCIPLINES = [
       mindmap:{ url: null }, // المشجرات — quando enviar
     },
   },
-  // ← as outras 7 entram aqui
+  // ← as 7 disciplinas abaixo: páginas prontas, conteúdo "قريباً" até enviar os PDFs
+  {
+    id: "ijtima",
+    num: "٣",
+    title: "علم الاجتماع",
+    desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
+  {
+    id: "iqtisad",
+    num: "٤",
+    title: "الاقتصاد الإسلامي (١)",
+    desc: "مدخل إلى الاقتصاد الإسلامي: أحكام المال والتبادل والمعاملات المالية المعاصرة.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
+  {
+    id: "tareekh",
+    num: "٥",
+    title: "تاريخ الخلفاء",
+    desc: "التاريخ السياسي والإداري لعصر الخلفاء الراشدين وما جاء بعدهم.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
+  {
+    id: "fiqh-lugha",
+    num: "٦",
+    title: "فقه اللغة",
+    desc: "دلالات الألفاظ واستعمالاتها في النصوص، وقواعد فهم اللغة عند الأصوليين.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
+  {
+    id: "mantiq",
+    num: "٧",
+    title: "المنطق (٢)",
+    desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
+  {
+    id: "sarf",
+    num: "٨",
+    title: "الصرف (٢)",
+    desc: "تصريف الأفعال والأسماء: الأوزان والجذور والمشتقات وقواعدها.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
+  {
+    id: "tafsir",
+    num: "٩",
+    title: "التفسير (٢)",
+    desc: "مبادئ التفسير وقواعده، ودراسة سور وآيات وفق منهج المفسرين.",
+    status: "ready",
+    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+  },
 ];
 
 const ITEM_DEFS = [
