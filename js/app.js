@@ -15,6 +15,7 @@ const DISCIPLINES = [
       book:   { url: null },  // الكتاب الأساسي (PDF) — preencher quando enviar
       summary:{ url: null },  // ملخص المنهج — idem
       ai:     { url: null },  // رابط NotebookLM المشارك
+      mindmap:{ url: null },  // المشجرات
     },
   },
   {
@@ -26,7 +27,8 @@ const DISCIPLINES = [
     items: {
       book:   { url: "content/fiqh/book.pdf" },
       summary:{ url: "content/fiqh/summary.pdf" },
-      ai:     { url: null }, // رابط NotebookLM — quando enviar
+      ai:     { url: "https://notebooklm.link.google/cN5ynLaE7Xfn" },
+      mindmap:{ url: null }, // المشجرات — quando enviar
     },
   },
   // ← as outras 7 entram aqui
@@ -54,6 +56,13 @@ const ITEM_DEFS = [
     soon: (d) => `قريباً سيتم تفعيل أسئلة الذكاء الاصطناعي لمادة ${d.title}`,
     icon: `<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></svg>`,
   },
+  {
+    key: "mindmap",
+    title: "المشجرات",
+    desc: "خرائط ذهنية مرتبة تربط أبواب المادة ببعضها — للحفظ السريع ومراجعة الليلة قبل الامتحان.",
+    soon: (d) => `قريباً سيتم نشر المشجرات لمادة ${d.title}`,
+    icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.5v4M12 11.5L5.8 17M12 11.5l6.2 5.5"/></svg>`,
+  },
 ];
 
 const app = document.getElementById("app");
@@ -76,7 +85,7 @@ function renderHome() {
     if (d) {
       const hasContent = Object.values(d.items).some((it) => it && it.url);
       cards.push(`
-        <button class="card" data-nav="#/disc/${d.id}" aria-label="${d.title}">
+        <button class="card" style="animation-delay:${i * 60}ms" data-nav="#/disc/${d.id}" aria-label="${d.title}">
           <div class="card-top">
             <span class="card-num">${d.num}</span>
             <span class="chip ${hasContent ? "ready" : "soon"}">${hasContent ? "متاح" : "قريباً"}</span>
@@ -89,7 +98,7 @@ function renderHome() {
         </button>`);
     } else {
       cards.push(`
-        <button class="card locked" data-locked="1" aria-label="مادة قريباً">
+        <button class="card locked" style="animation-delay:${i * 60}ms" data-locked="1" aria-label="مادة قريباً">
           <div class="card-top">
             <span class="card-num">${toArabicNum(i + 1)}</span>
             <span class="chip soon">قريباً</span>
@@ -101,11 +110,16 @@ function renderHome() {
   }
 
   app.innerHTML = `
-    <section class="hero">
+    <section class="hero-band">
       <h1>مُلَخَّصات المستوى الثالث</h1>
-      <p>كل مادة تجد فيها ثلاثة: الكتاب الأساسي منسّقًا، ملخص المنهج، وسؤالٌ للذكاء الاصطناعي يجيبك من داخل المقرر.</p>
-      <div class="rule"></div>
+      <p class="hero-sub">كل مادة تجد فيها أربعة: الكتاب الأساسي منسّقًا، ملخص المنهج، مشجراتٍ للحفظ، وسؤالٌ للذكاء الاصطناعي يجيبك من داخل المقرر.</p>
+      <div class="ornament" aria-hidden="true">
+        <span class="ln"></span>
+        <svg viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 67,56 78,88 50,68 22,88 33,56 5,35 39,35"/></svg>
+        <span class="ln r"></span>
+      </div>
     </section>
+    <h2 class="section-label">المواد</h2>
     <section class="grid">${cards.join("")}</section>`;
 
   bindCards();
@@ -115,9 +129,9 @@ function renderDiscipline(id) {
   const d = DISCIPLINES.find((x) => x.id === id);
   if (!d) { location.hash = "#/"; return; }
 
-  const items = ITEM_DEFS.map((def) => {
+  const items = ITEM_DEFS.map((def, idx) => {
     return `
-      <button class="item" data-key="${def.key}" aria-label="${def.title}">
+      <button class="item" style="animation-delay:${idx * 80}ms" data-key="${def.key}" aria-label="${def.title}">
         <span class="item-icon">${def.icon}</span>
         <span class="item-title">${def.title}</span>
         <span class="item-desc">${def.desc}</span>
@@ -126,11 +140,10 @@ function renderDiscipline(id) {
   }).join("");
 
   app.innerHTML = `
-    <a class="back" href="#/">→ كل المواد</a>
-    <section class="disc-head">
+    <section class="disc-band">
+      <a class="back" href="#/">→ كل المواد</a>
       <h1>${d.title}</h1>
       <p>${d.desc}</p>
-      <div class="rule" style="width:52px;height:3px;background:var(--gold);margin:14px auto 0;border-radius:2px;"></div>
     </section>
     <section class="items">${items}</section>`;
 
