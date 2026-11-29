@@ -75,23 +75,6 @@ button:focus-visible, a:focus-visible {
   padding: 4px 15px; border-radius: 999px;
 }
 
-.header-actions { display: flex; align-items: center; gap: 10px; }
-
-.theme-toggle {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: rgba(251,248,241,.08);
-  border: 1px solid rgba(233,212,154,.45);
-  color: var(--gold-soft);
-  cursor: pointer;
-  display: grid; place-items: center;
-  transition: background .25s ease, transform .25s ease;
-}
-.theme-toggle:hover { background: rgba(233,212,154,.18); transform: rotate(-12deg); }
-.theme-toggle svg { width: 18px; height: 18px; }
-.theme-toggle .ic-sun { display: none; }
-[data-theme="dark"] .theme-toggle .ic-moon { display: none; }
-[data-theme="dark"] .theme-toggle .ic-sun { display: block; }
-
 /* ---------- Aviso ---------- */
 .warning-band {
   width: 100vw;
@@ -412,43 +395,6 @@ button:focus-visible, a:focus-visible {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
-/* ---------- الوضع الليلي (tema noturno) ---------- */
-[data-theme="dark"] {
-  --paper: #0C1A14;
-  --paper-2: #11221A;
-  --ink: #EDE7D6;
-  --ink-soft: #A9A692;
-  --line: #24402F;
-  --card-hi: #17301F;
-  --card-lo: #122619;
-  --tint: rgba(233,212,154,.10);
-  --tint-soft: rgba(233,212,154,.08);
-  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 26px rgba(0,0,0,.30);
-  --shadow-lift: 0 3px 6px rgba(0,0,0,.30), 0 18px 42px rgba(0,0,0,.45);
-}
-[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--paper-2); }
-[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3A5343; }
-[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-
-[data-theme="dark"] .card:hover, [data-theme="dark"] .item:hover, [data-theme="dark"] .mm-card:hover { border-color: rgba(233,212,154,.35); }
-[data-theme="dark"] .card-title,
-[data-theme="dark"] .item-title,
-[data-theme="dark"] .mm-title { color: #F2EBD8; }
-[data-theme="dark"] .card-num { color: var(--gold-soft); }
-[data-theme="dark"] .card:hover .card-num { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
-[data-theme="dark"] .card.locked { background: var(--paper-2); }
-[data-theme="dark"] .item-icon svg { stroke: var(--gold-soft); }
-[data-theme="dark"] .item:hover .item-icon { background: var(--gold); }
-[data-theme="dark"] .item:hover .item-icon svg { stroke: var(--green-deep); }
-[data-theme="dark"] .item-cta { color: var(--gold-soft); border-color: var(--gold-soft); }
-[data-theme="dark"] .item:hover .item-cta { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
-[data-theme="dark"] .chip.soon { background: rgba(233,212,154,.07); border-color: var(--line); }
-[data-theme="dark"] .section-label { color: var(--gold-soft); }
-[data-theme="dark"] .warning-band { box-shadow: 0 5px 18px rgba(0,0,0,.35); }
-[data-theme="dark"] .mm-madhhab { color: var(--green-deep); }
-[data-theme="dark"] .hero-band,
-[data-theme="dark"] .disc-band { border-color: rgba(233,212,154,.35); }
 
 @media (max-width: 560px) {
   .hero-band { padding: 48px 20px 44px; }

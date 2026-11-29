@@ -307,15 +307,3 @@ function route() {
 
 window.addEventListener("hashchange", route);
 route();
-
-/* ---------- الوضع الليلي ---------- */
-(function () {
-  const btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    const dark = document.documentElement.dataset.theme !== "dark";
-    if (dark) document.documentElement.dataset.theme = "dark";
-    else delete document.documentElement.dataset.theme;
-    try { localStorage.setItem("mulakhasat-theme", dark ? "dark" : "light"); } catch (e) {}
-  });
-})();
