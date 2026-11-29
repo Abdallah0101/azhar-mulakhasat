@@ -1,0 +1,177 @@
+/* مُلَخَّصات الأزهر — المستوى الثالث
+   Para adicionar uma disciplina nova: edite DISCIPLINES.
+   - status: 'ready' (ativo) | 'soon' (placeholder)
+   - url de cada item: null → mostra aviso "قريباً" / link → abre direto.
+*/
+
+const DISCIPLINES = [
+  {
+    id: "lugha",
+    num: "١",
+    title: "مهارات اللغة",
+    desc: "مهارات اللغة العربية: القراءة والكتابة والتعبير والنحو التطبيقي.",
+    status: "ready",
+    items: {
+      book:   { url: null },  // الكتاب الأساسي (PDF) — preencher quando enviar
+      summary:{ url: null },  // ملخص المنهج — idem
+      ai:     { url: null },  // رابط NotebookLM المشارك
+    },
+  },
+  {
+    id: "fiqh",
+    num: "٢",
+    title: "الفقه",
+    desc: "فقه المستوى الثالث: العبادات والمعاملات وفق المذهب الحنفي.",
+    status: "ready",
+    items: {
+      book:   { url: null },
+      summary:{ url: null },
+      ai:     { url: null },
+    },
+  },
+  // ← as outras 7 entram aqui
+];
+
+const ITEM_DEFS = [
+  {
+    key: "book",
+    title: "الكتاب الأساسي",
+    desc: "الكتاب الرسمي للمادة، منسّقًا وجاهزًا للقراءة والتحميل.",
+    soon: (d) => `قريباً سيتم نشر الكتاب الأساسي لمادة ${d.title}`,
+    icon: `<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg>`,
+  },
+  {
+    key: "summary",
+    title: "ملخص المنهج",
+    desc: "الملخص المنسّق لكامل المقرر: تعريفات، فروع، وجداول مراجعة.",
+    soon: (d) => `قريباً سيتم نشر ملخصات مادة ${d.title}`,
+    icon: `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>`,
+  },
+  {
+    key: "ai",
+    title: "اسأل الذكاء الاصطناعي",
+    desc: "اسأل عن أي جزء من المنهج ويجيبك الذكاء الاصطناعي من داخل المادة نفسها.",
+    soon: (d) => `قريباً سيتم تفعيل أسئلة الذكاء الاصطناعي لمادة ${d.title}`,
+    icon: `<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></svg>`,
+  },
+];
+
+const app = document.getElementById("app");
+const toastEl = document.getElementById("toast");
+let toastTimer;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+}
+
+/* ---------- vistas ---------- */
+
+function renderHome() {
+  const cards = [];
+  for (let i = 0; i < 9; i++) {
+    const d = DISCIPLINES[i];
+    if (d) {
+      cards.push(`
+        <button class="card" data-nav="#/disc/${d.id}" aria-label="${d.title}">
+          <div class="card-top">
+            <span class="card-num">${d.num}</span>
+            <span class="chip soon">قريباً</span>
+          </div>
+          <span class="card-title">${d.title}</span>
+          <span class="card-desc">${d.desc}</span>
+          <div class="card-items">
+            ${ITEM_DEFS.map((it) => `<span class="mini-item">${it.title}</span>`).join("")}
+          </div>
+        </button>`);
+    } else {
+      cards.push(`
+        <button class="card locked" data-locked="1" aria-label="مادة قريباً">
+          <div class="card-top">
+            <span class="card-num">${toArabicNum(i + 1)}</span>
+            <span class="chip soon">قريباً</span>
+          </div>
+          <span class="card-title">مادة قريباً</span>
+          <span class="card-desc">سيُعلَن اسم المادة وملخصاتها فور تجهيزها.</span>
+        </button>`);
+    }
+  }
+
+  app.innerHTML = `
+    <section class="hero">
+      <h1>مُلَخَّصات المستوى الثالث</h1>
+      <p>كل مادة تجد فيها ثلاثة: الكتاب الأساسي منسّقًا، ملخص المنهج، وسؤالٌ للذكاء الاصطناعي يجيبك من داخل المقرر.</p>
+      <div class="rule"></div>
+    </section>
+    <section class="grid">${cards.join("")}</section>`;
+
+  bindCards();
+}
+
+function renderDiscipline(id) {
+  const d = DISCIPLINES.find((x) => x.id === id);
+  if (!d) { location.hash = "#/"; return; }
+
+  const items = ITEM_DEFS.map((def) => {
+    return `
+      <button class="item" data-key="${def.key}" aria-label="${def.title}">
+        <span class="item-icon">${def.icon}</span>
+        <span class="item-title">${def.title}</span>
+        <span class="item-desc">${def.desc}</span>
+        <span class="item-cta">افتح</span>
+      </button>`;
+  }).join("");
+
+  app.innerHTML = `
+    <a class="back" href="#/">→ كل المواد</a>
+    <section class="disc-head">
+      <h1>${d.title}</h1>
+      <p>${d.desc}</p>
+      <div class="rule" style="width:52px;height:3px;background:var(--gold);margin:14px auto 0;border-radius:2px;"></div>
+    </section>
+    <section class="items">${items}</section>`;
+
+  app.querySelectorAll(".item").forEach((el) => {
+    el.addEventListener("click", () => {
+      const key = el.dataset.key;
+      const def = ITEM_DEFS.find((x) => x.key === key);
+      const url = (d.items[key] || {}).url;
+      if (url) {
+        window.open(url, "_blank", "noopener");
+      } else {
+        toast(def.soon(d));
+      }
+    });
+  });
+}
+
+/* ---------- roteamento ---------- */
+
+function toArabicNum(n) {
+  return String(n).replace(/\d/g, (x) => "٠١٢٣٤٥٦٧٨٩"[x]);
+}
+
+function bindCards() {
+  app.querySelectorAll(".card").forEach((el) => {
+    el.addEventListener("click", () => {
+      if (el.dataset.locked) {
+        toast("قريباً سيتم نشر ملخصات هذه المادة");
+      } else {
+        location.hash = el.dataset.nav.replace(/^#/, "");
+      }
+    });
+  });
+}
+
+function route() {
+  const h = location.hash || "#/";
+  const m = h.match(/^#\/disc\/([\w-]+)/);
+  if (m) renderDiscipline(m[1]);
+  else renderHome();
+  window.scrollTo({ top: 0 });
+}
+
+window.addEventListener("hashchange", route);
+route();
