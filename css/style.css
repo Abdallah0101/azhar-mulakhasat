@@ -432,6 +432,9 @@ button:focus-visible, a:focus-visible {
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
 [data-theme="dark"] .card:hover, [data-theme="dark"] .item:hover, [data-theme="dark"] .mm-card:hover { border-color: rgba(233,212,154,.35); }
+[data-theme="dark"] .card-title,
+[data-theme="dark"] .item-title,
+[data-theme="dark"] .mm-title { color: #F2EBD8; }
 [data-theme="dark"] .card-num { color: var(--gold-soft); }
 [data-theme="dark"] .card:hover .card-num { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
 [data-theme="dark"] .card.locked { background: var(--paper-2); }
