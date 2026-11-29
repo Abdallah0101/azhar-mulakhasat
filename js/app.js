@@ -21,12 +21,12 @@ const DISCIPLINES = [
     id: "fiqh",
     num: "٢",
     title: "الفقه",
-    desc: "فقه المستوى الثالث: العبادات والمعاملات وفق المذهب الحنفي.",
+    desc: "فقه المعاملات — كتاب البيع: أركانه، والصحيح والفاسد والباطل، والبيوع الممنوعة (٢٠ درسًا).",
     status: "ready",
     items: {
-      book:   { url: null },
-      summary:{ url: null },
-      ai:     { url: null },
+      book:   { url: "content/fiqh/book.pdf" },
+      summary:{ url: "content/fiqh/summary.pdf" },
+      ai:     { url: null }, // رابط NotebookLM — quando enviar
     },
   },
   // ← as outras 7 entram aqui
@@ -74,11 +74,12 @@ function renderHome() {
   for (let i = 0; i < 9; i++) {
     const d = DISCIPLINES[i];
     if (d) {
+      const hasContent = Object.values(d.items).some((it) => it && it.url);
       cards.push(`
         <button class="card" data-nav="#/disc/${d.id}" aria-label="${d.title}">
           <div class="card-top">
             <span class="card-num">${d.num}</span>
-            <span class="chip soon">قريباً</span>
+            <span class="chip ${hasContent ? "ready" : "soon"}">${hasContent ? "متاح" : "قريباً"}</span>
           </div>
           <span class="card-title">${d.title}</span>
           <span class="card-desc">${d.desc}</span>
