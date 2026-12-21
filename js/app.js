@@ -4,6 +4,8 @@
    - url de cada item: null → mostra aviso "قريباً" / link → abre direto.
 */
 
+const NOTEBOOK_URL = "https://notebook.google.com/notebook/6b1d3e51-190c-481d-93d3-c02b36b099ab";
+
 const DISCIPLINES = [
   {
     id: "fiqh",
@@ -14,7 +16,7 @@ const DISCIPLINES = [
     items: {
       book:   { url: "content/fiqh/book.pdf" },
       summary:{ url: "content/fiqh/summary.pdf" },
-      ai:     { url: "https://notebooklm.link.google/cN5ynLaE7Xfn" },
+      ai:     { url: NOTEBOOK_URL },
       mindmap:{ url: null }, // url direto — ou use `mindmaps` (galeria) abaixo
     },
     mindmaps: [
@@ -31,9 +33,9 @@ const DISCIPLINES = [
     desc: "مهارات اللغة العربية: القراءة والكتابة والتعبير والنحو التطبيقي.",
     status: "ready",
     items: {
-      book:   { url: null },  // الكتاب الأساسي (PDF) — preencher quando enviar
+      book:   { url: "content/lugha/book.pdf" },
       summary:{ url: null },  // ملخص المنهج — idem
-      ai:     { url: null },  // رابط NotebookLM المشارك
+      ai:     { url: NOTEBOOK_URL },  // رابط NotebookLM المشارك
       mindmap:{ url: null },  // المشجرات
     },
   },
@@ -44,7 +46,7 @@ const DISCIPLINES = [
     title: "علم الاجتماع",
     desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: null }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "iqtisad",
@@ -52,7 +54,7 @@ const DISCIPLINES = [
     title: "الاقتصاد الإسلامي (١)",
     desc: "مدخل إلى الاقتصاد الإسلامي: أحكام المال والتبادل والمعاملات المالية المعاصرة.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: "content/iqtisad/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "tareekh",
@@ -60,7 +62,7 @@ const DISCIPLINES = [
     title: "تاريخ الخلفاء",
     desc: "التاريخ السياسي والإداري لعصر الخلفاء الراشدين وما جاء بعدهم.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: "content/tareekh/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "fiqh-lugha",
@@ -68,7 +70,7 @@ const DISCIPLINES = [
     title: "فقه اللغة",
     desc: "دلالات الألفاظ واستعمالاتها في النصوص، وقواعد فهم اللغة عند الأصوليين.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: "content/fiqh-lugha/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "mantiq",
@@ -76,7 +78,7 @@ const DISCIPLINES = [
     title: "المنطق (٢)",
     desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: null }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "sarf",
@@ -84,7 +86,7 @@ const DISCIPLINES = [
     title: "الصرف (٢)",
     desc: "تصريف الأفعال والأسماء: الأوزان والجذور والمشتقات وقواعدها.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: "content/sarf/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "tafsir",
@@ -92,7 +94,7 @@ const DISCIPLINES = [
     title: "التفسير (٢)",
     desc: "مبادئ التفسير وقواعده، ودراسة سور وآيات وفق منهج المفسرين.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: null }, mindmap: { url: null } },
+    items: { book: { url: "content/tafsir/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
 ];
 
