@@ -6,6 +6,7 @@
 
 const NOTEBOOK_URL = "https://notebook.google.com/notebook/6b1d3e51-190c-481d-93d3-c02b36b099ab";
 
+/* الترتيب: حسب ترتيب الامتحانات في التقويم — أول امتحان أولاً (بدون تواريخ) */
 const DISCIPLINES = [
   {
     id: "fiqh",
@@ -27,8 +28,24 @@ const DISCIPLINES = [
     ],
   },
   {
-    id: "lugha",
+    id: "tafsir",
     num: "٢",
+    title: "التفسير (٢)",
+    desc: "مبادئ التفسير وقواعده، ودراسة سور وآيات وفق منهج المفسرين.",
+    status: "ready",
+    items: { book: { url: "content/tafsir/الكتاب الأساسي مادة التفسير (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+  },
+  {
+    id: "ijtima",
+    num: "٣",
+    title: "علم الاجتماع",
+    desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
+    status: "ready",
+    items: { book: { url: "content/ijtima/الكتاب الأساسي مادة علم الاجتماع.pdf" }, summary: { url: "content/ijtima/مختصر علم الاجتماع - مراجعة شاملة للامتحان.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+  },
+  {
+    id: "lugha",
+    num: "٤",
     title: "مهارات اللغة",
     desc: "مهارات اللغة العربية: القراءة والكتابة والتعبير والنحو التطبيقي.",
     status: "ready",
@@ -39,34 +56,9 @@ const DISCIPLINES = [
       mindmap:{ url: null },  // المشجرات
     },
   },
-  // ← as 7 disciplinas abaixo: páginas prontas, conteúdo "قريباً" até enviar os PDFs
-  {
-    id: "ijtima",
-    num: "٣",
-    title: "علم الاجتماع",
-    desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
-    status: "ready",
-    items: { book: { url: "content/ijtima/الكتاب الأساسي مادة علم الاجتماع.pdf" }, summary: { url: "content/ijtima/مختصر علم الاجتماع - مراجعة شاملة للامتحان.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
-  },
-  {
-    id: "iqtisad",
-    num: "٤",
-    title: "الاقتصاد الإسلامي (١)",
-    desc: "مدخل إلى الاقتصاد الإسلامي: أحكام المال والتبادل والمعاملات المالية المعاصرة.",
-    status: "ready",
-    items: { book: { url: "content/iqtisad/الكتاب الأساسي مادة الاقتصاد الإسلامي (١).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
-  },
-  {
-    id: "tareekh",
-    num: "٥",
-    title: "تاريخ الخلفاء",
-    desc: "التاريخ السياسي والإداري لعصر الخلفاء الراشدين وما جاء بعدهم.",
-    status: "ready",
-    items: { book: { url: "content/tareekh/الكتاب الأساسي مادة تاريخ الخلفاء.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
-  },
   {
     id: "fiqh-lugha",
-    num: "٦",
+    num: "٥",
     title: "فقه اللغة",
     desc: "دلالات الألفاظ واستعمالاتها في النصوص، وقواعد فهم اللغة عند الأصوليين.",
     status: "ready",
@@ -74,7 +66,7 @@ const DISCIPLINES = [
   },
   {
     id: "mantiq",
-    num: "٧",
+    num: "٦",
     title: "المنطق (٢)",
     desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
     status: "ready",
@@ -84,20 +76,28 @@ const DISCIPLINES = [
     ],
   },
   {
-    id: "sarf",
+    id: "tareekh",
+    num: "٧",
+    title: "تاريخ الخلفاء",
+    desc: "التاريخ السياسي والإداري لعصر الخلفاء الراشدين وما جاء بعدهم.",
+    status: "ready",
+    items: { book: { url: "content/tareekh/الكتاب الأساسي مادة تاريخ الخلفاء.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+  },
+  {
+    id: "iqtisad",
     num: "٨",
+    title: "الاقتصاد الإسلامي (١)",
+    desc: "مدخل إلى الاقتصاد الإسلامي: أحكام المال والتبادل والمعاملات المالية المعاصرة.",
+    status: "ready",
+    items: { book: { url: "content/iqtisad/الكتاب الأساسي مادة الاقتصاد الإسلامي (١).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+  },
+  {
+    id: "sarf",
+    num: "٩",
     title: "الصرف (٢)",
     desc: "تصريف الأفعال والأسماء: الأوزان والجذور والمشتقات وقواعدها.",
     status: "ready",
     items: { book: { url: "content/sarf/الكتاب الأساسي مادة الصرف (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
-  },
-  {
-    id: "tafsir",
-    num: "٩",
-    title: "التفسير (٢)",
-    desc: "مبادئ التفسير وقواعده، ودراسة سور وآيات وفق منهج المفسرين.",
-    status: "ready",
-    items: { book: { url: "content/tafsir/الكتاب الأساسي مادة التفسير (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
 ];
 
