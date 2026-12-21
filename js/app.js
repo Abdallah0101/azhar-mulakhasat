@@ -46,7 +46,7 @@ const DISCIPLINES = [
     title: "علم الاجتماع",
     desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/ijtima/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "iqtisad",
@@ -78,7 +78,7 @@ const DISCIPLINES = [
     title: "المنطق (٢)",
     desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
     status: "ready",
-    items: { book: { url: null }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/mantiq/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "sarf",
