@@ -79,6 +79,9 @@ const DISCIPLINES = [
     desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
     status: "ready",
     items: { book: { url: "content/mantiq/الكتاب الأساسي مادة المنطق (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    mindmaps: [
+      { madhhab: "التصديقات", title: "أقسام القضية باعتبار النوع", img: "content/mantiq/mindmaps/aqsam-al-qadiyya.png" },
+    ],
   },
   {
     id: "sarf",
@@ -124,7 +127,7 @@ const ITEM_DEFS = [
     key: "mindmap",
     title: "المشجرات",
     desc: "خرائط ذهنية مرتبة تربط أبواب المادة ببعضها — للحفظ السريع ومراجعة الليلة قبل الامتحان.",
-    soon: (d) => `قريباً سيتم نشر المشجرات لمادة ${d.title}`,
+    soon: (d) => `لا توجد مشجرات لمادة ${d.title}`,
     icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.5v4M12 11.5L5.8 17M12 11.5l6.2 5.5"/></svg>`,
   },
 ];
