@@ -34,7 +34,7 @@ const DISCIPLINES = [
     status: "ready",
     items: {
       book:   { url: "content/lugha/الكتاب الأساسي مادة مهارات اللغة.pdf" },
-      summary:{ url: null },  // ملخص المنهج — idem
+      summary:{ url: "content/lugha/مختصر الأساليب والقضايا اللغوية - ١٩ درسا للمذاكرة والاختبار.pdf" },
       ai:     { url: NOTEBOOK_URL },  // رابط NotebookLM المشارك
       mindmap:{ url: null },  // المشجرات
     },
