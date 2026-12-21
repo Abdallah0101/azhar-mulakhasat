@@ -89,7 +89,7 @@ const DISCIPLINES = [
     title: "الاقتصاد الإسلامي (١)",
     desc: "مدخل إلى الاقتصاد الإسلامي: أحكام المال والتبادل والمعاملات المالية المعاصرة.",
     status: "ready",
-    items: { book: { url: "content/iqtisad/الكتاب الأساسي مادة الاقتصاد الإسلامي (١).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/iqtisad/الكتاب الأساسي مادة الاقتصاد الإسلامي (١).pdf" }, summary: { url: "content/iqtisad/مختصر الاقتصاد الإسلامي - للمذاكرة والاختبار.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "sarf",
