@@ -46,7 +46,7 @@ const DISCIPLINES = [
     title: "علم الاجتماع",
     desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
     status: "ready",
-    items: { book: { url: "content/ijtima/الكتاب الأساسي مادة علم الاجتماع.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/ijtima/الكتاب الأساسي مادة علم الاجتماع.pdf" }, summary: { url: "content/ijtima/مختصر علم الاجتماع - مراجعة شاملة للامتحان.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "iqtisad",
