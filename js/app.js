@@ -78,7 +78,7 @@ const DISCIPLINES = [
     title: "المنطق (٢)",
     desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
     status: "ready",
-    items: { book: { url: "content/mantiq/الكتاب الأساسي مادة المنطق (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/mantiq/الكتاب الأساسي مادة المنطق (٢).pdf" }, summary: { url: "content/mantiq/مختصر المنطق ٢ - التصديقات.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
     mindmaps: [
       { madhhab: "التصديقات", title: "أقسام القضية باعتبار النوع", img: "content/mantiq/mindmaps/aqsam-al-qadiyya.png" },
     ],
