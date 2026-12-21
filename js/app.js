@@ -33,7 +33,7 @@ const DISCIPLINES = [
     title: "التفسير (٢)",
     desc: "مبادئ التفسير وقواعده، ودراسة سور وآيات وفق منهج المفسرين.",
     status: "ready",
-    items: { book: { url: "content/tafsir/الكتاب الأساسي مادة التفسير (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/tafsir/الكتاب الأساسي مادة التفسير (٢).pdf" }, summary: { url: "content/tafsir/مختصر التفسير - الملخص الذكي للمذاكرة والاختبار.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "ijtima",
