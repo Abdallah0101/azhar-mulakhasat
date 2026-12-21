@@ -159,9 +159,10 @@ function renderHome() {
           </div>
           <span class="card-title">${d.title}</span>
           <span class="card-desc">${d.desc}</span>
-          <div class="card-items">
-            ${ITEM_DEFS.map((it) => `<span class="mini-item">${it.title}</span>`).join("")}
-          </div>
+          <span class="card-footer">
+            <span>عرض المادة</span>
+            <span class="card-arrow" aria-hidden="true">←</span>
+          </span>
         </button>`);
     } else {
       cards.push(`
@@ -177,23 +178,29 @@ function renderHome() {
   }
 
   app.innerHTML = `
-    <section class="warning-band" role="alert">
-      <svg class="warn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
-      </svg>
-      <p><strong>تنبيه هام:</strong> يمنع مشاركة أي رابط أو كتاب أو مختصر مع أي شخص غير متواجد في مجموعة الملخصات، ومن يفعل ذلك فلن أسامحه أمام الله سبحانه وتعالى.</p>
-    </section>
     <section class="hero-band">
       <div class="hero-kicker">جامعة الأزهر</div>
       <h1>مُلَخَّصات المستوى الثالث</h1>
-      <p class="hero-sub">كل مادة تجد فيها أربعة: الكتاب الأساسي منسّقًا، ملخص المنهج، مشجراتٍ للحفظ، وسؤالٌ للذكاء الاصطناعي يجيبك من داخل المقرر.</p>
+      <p class="hero-sub">الكتب الأساسية ومواد المراجعة في مكان واحد، مع إمكانية سؤال الذكاء الاصطناعي من داخل المقرر.</p>
       <div class="ornament" aria-hidden="true">
         <span class="ln"></span>
         <svg viewBox="0 0 100 100"><polygon points="50,5 61,35 95,35 67,56 78,88 50,68 22,88 33,56 5,35 39,35"/></svg>
         <span class="ln r"></span>
       </div>
     </section>
-    <h2 class="section-label">المواد</h2>
+    <section class="warning-band" role="alert">
+      <svg class="warn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+      </svg>
+      <p><strong>تنبيه هام:</strong> يمنع مشاركة أي رابط أو كتاب أو مختصر مع أي شخص غير متواجد في مجموعة الملخصات، ومن يفعل ذلك فلن أسامحه أمام الله سبحانه وتعالى.</p>
+    </section>
+    <section class="subjects-heading">
+      <div>
+        <span class="section-kicker">المنهج الدراسي</span>
+        <h2 class="section-label">المواد</h2>
+      </div>
+      <span class="section-count">٩ مواد</span>
+    </section>
     <section class="grid">${cards.join("")}</section>`;
 
   bindCards();
