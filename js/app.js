@@ -97,7 +97,7 @@ const DISCIPLINES = [
     title: "الصرف (٢)",
     desc: "تصريف الأفعال والأسماء: الأوزان والجذور والمشتقات وقواعدها.",
     status: "ready",
-    items: { book: { url: "content/sarf/الكتاب الأساسي مادة الصرف (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/sarf/الكتاب الأساسي مادة الصرف (٢).pdf" }, summary: { url: "content/sarf/مختصر الصرف ٢ - للمذاكرة والاختبار.pdf" }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
 ];
 
