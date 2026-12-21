@@ -14,7 +14,7 @@ const DISCIPLINES = [
     desc: "فقه المعاملات — كتاب البيع: أركانه، والصحيح والفاسد والباطل، والبيوع الممنوعة (٢٠ درسًا).",
     status: "ready",
     items: {
-      book:   { url: "content/fiqh/book.pdf" },
+      book:   { url: "content/fiqh/الكتاب الأساسي مادة الفقه.pdf" },
       summary:{ url: "content/fiqh/summary.pdf" },
       ai:     { url: NOTEBOOK_URL },
       mindmap:{ url: null }, // url direto — ou use `mindmaps` (galeria) abaixo
@@ -33,7 +33,7 @@ const DISCIPLINES = [
     desc: "مهارات اللغة العربية: القراءة والكتابة والتعبير والنحو التطبيقي.",
     status: "ready",
     items: {
-      book:   { url: "content/lugha/book.pdf" },
+      book:   { url: "content/lugha/الكتاب الأساسي مادة مهارات اللغة.pdf" },
       summary:{ url: null },  // ملخص المنهج — idem
       ai:     { url: NOTEBOOK_URL },  // رابط NotebookLM المشارك
       mindmap:{ url: null },  // المشجرات
@@ -46,7 +46,7 @@ const DISCIPLINES = [
     title: "علم الاجتماع",
     desc: "مبادئ علم الاجتماع: المجموعات، المؤسسات، والظواهر الاجتماعية ودراستها.",
     status: "ready",
-    items: { book: { url: "content/ijtima/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/ijtima/الكتاب الأساسي مادة علم الاجتماع.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "iqtisad",
@@ -54,7 +54,7 @@ const DISCIPLINES = [
     title: "الاقتصاد الإسلامي (١)",
     desc: "مدخل إلى الاقتصاد الإسلامي: أحكام المال والتبادل والمعاملات المالية المعاصرة.",
     status: "ready",
-    items: { book: { url: "content/iqtisad/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/iqtisad/الكتاب الأساسي مادة الاقتصاد الإسلامي (١).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "tareekh",
@@ -62,7 +62,7 @@ const DISCIPLINES = [
     title: "تاريخ الخلفاء",
     desc: "التاريخ السياسي والإداري لعصر الخلفاء الراشدين وما جاء بعدهم.",
     status: "ready",
-    items: { book: { url: "content/tareekh/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/tareekh/الكتاب الأساسي مادة تاريخ الخلفاء.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "fiqh-lugha",
@@ -70,7 +70,7 @@ const DISCIPLINES = [
     title: "فقه اللغة",
     desc: "دلالات الألفاظ واستعمالاتها في النصوص، وقواعد فهم اللغة عند الأصوليين.",
     status: "ready",
-    items: { book: { url: "content/fiqh-lugha/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/fiqh-lugha/الكتاب الأساسي مادة فقه اللغة.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "mantiq",
@@ -78,7 +78,7 @@ const DISCIPLINES = [
     title: "المنطق (٢)",
     desc: "التصديقات: القضايا، الأقيسة، والاستدلال وقواعده.",
     status: "ready",
-    items: { book: { url: "content/mantiq/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/mantiq/الكتاب الأساسي مادة المنطق (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "sarf",
@@ -86,7 +86,7 @@ const DISCIPLINES = [
     title: "الصرف (٢)",
     desc: "تصريف الأفعال والأسماء: الأوزان والجذور والمشتقات وقواعدها.",
     status: "ready",
-    items: { book: { url: "content/sarf/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/sarf/الكتاب الأساسي مادة الصرف (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
   {
     id: "tafsir",
@@ -94,7 +94,7 @@ const DISCIPLINES = [
     title: "التفسير (٢)",
     desc: "مبادئ التفسير وقواعده، ودراسة سور وآيات وفق منهج المفسرين.",
     status: "ready",
-    items: { book: { url: "content/tafsir/book.pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
+    items: { book: { url: "content/tafsir/الكتاب الأساسي مادة التفسير (٢).pdf" }, summary: { url: null }, ai: { url: NOTEBOOK_URL }, mindmap: { url: null } },
   },
 ];
 

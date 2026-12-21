@@ -21,7 +21,7 @@ Edite `js/app.js` → array `DISCIPLINES`:
   desc: "...",
   status: "ready",
   items: {
-    book:    { url: "content/fiqh/book.pdf" },   // ou null = "قريباً"
+    book:    { url: "content/fiqh/الكتاب الأساسي مادة الفقه.pdf" }, // ou null = "قريباً"
     summary: { url: "content/fiqh/summary.pdf" },
     ai:      { url: "https://notebooklm.google.com/..." },
   },
